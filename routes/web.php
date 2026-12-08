@@ -5,7 +5,9 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RekomendasiController;
 use App\Http\Controllers\AdminDashboardController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminSmartphoneController; // <-- TAMBAHKAN BARIS INI
+use App\Http\Controllers\AdminSmartphoneController;
+use App\Http\Controllers\FeedbackController; 
+use App\Http\Controllers\AdminFeedbackController; // <-- TAMBAHKAN BARIS INI
 // ===== BERANDA =====
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -25,6 +27,12 @@ Route::middleware('auth')->prefix('rekomendasi')->name('rekomendasi.')->group(fu
     Route::post('/kustom',       [RekomendasiController::class, 'prosesKustom'])->name('kustom');
     Route::get('/hasil/{id}',    [RekomendasiController::class, 'hasil'])->whereNumber('id')->name('hasil');
     Route::delete('/{id}',       [RekomendasiController::class, 'destroy'])->whereNumber('id')->name('hapus');
+});
+
+// ===== FEEDBACK / RATING HASIL REKOMENDASI =====
+Route::middleware('auth')->group(function () {
+    Route::post('/rekomendasi/{idProses}/feedback', [FeedbackController::class, 'store'])
+        ->name('feedback.store');
 });
 
 // ===== ADMIN (Proteksi Langsung) =====
@@ -66,11 +74,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         return view('admin.riwayat-rekomendasi'); 
     })->name('riwayat');
 
-    // Feedback Pengguna (Diperbaiki sesuai nama file Anda)
-    Route::get('/feedback', function () {
-        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
-        return view('admin.feedback-pengguna'); 
-    })->name('feedback');
+    // Feedback Pengguna
+Route::get('/feedback', function () {
+    if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
+    return app(AdminFeedbackController::class)->index(request());
+})->name('feedback');
 
     // Laporan
     Route::get('/laporan', function () {

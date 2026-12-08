@@ -17,7 +17,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm font-medium text-slate-500">Total Feedback</p>
-                    <h3 id="totalFeedback" class="mt-2 text-2xl font-bold text-slate-800">8</h3>
+                    <h3 id="totalFeedback" class="mt-2 text-2xl font-bold text-slate-800">{{ $total }}</h3>
                 </div>
                 <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-9 8l3-3h10a3 3 0 003-3V6a3 3 0 00-3-3H4a3 3 0 00-3 3v14z" /></svg>
@@ -29,7 +29,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm font-medium text-slate-500">Membantu</p>
-                    <h3 id="helpfulCount" class="mt-2 text-2xl font-bold text-emerald-600">6</h3>
+                    <h3 id="helpfulCount" class="mt-2 text-2xl font-bold text-emerald-600">{{ $membantu }}</h3>
                 </div>
                 <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 10v11m0-11l4-7a3 3 0 013 3v4h5a2 2 0 012 2l-2 7a2 2 0 01-2 2H7m0-11H4a2 2 0 00-2 2v7a2 2 0 002 2h3" /></svg>
@@ -41,7 +41,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm font-medium text-slate-500">Tidak Membantu</p>
-                    <h3 id="notHelpfulCount" class="mt-2 text-2xl font-bold text-rose-600">2</h3>
+                    <h3 id="notHelpfulCount" class="mt-2 text-2xl font-bold text-rose-600">{{ $tidakMembantu }}</h3>
                 </div>
                 <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 14V3m0 11l-4 7a3 3 0 01-3-3v-4H5a2 2 0 01-2-2l2-7a2 2 0 012-2h10m0 11h3a2 2 0 002-2V7a2 2 0 00-2-2h-3" /></svg>
@@ -79,7 +79,7 @@
             </div>
         </div>
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs text-slate-400">Data contoh untuk pratinjau tampilan admin.</p>
+            <p class="text-xs text-slate-400">Data diambil dari penilaian pengguna.</p>
             <button onclick="resetFilters()" class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">Reset Filter</button>
         </div>
     </div>
@@ -91,7 +91,7 @@
                 <h2 class="font-bold text-slate-800">Daftar Feedback</h2>
                 <p class="mt-1 text-sm text-slate-500">Penilaian dan saran yang dikirimkan oleh pengguna.</p>
             </div>
-            <span id="resultCount" class="text-sm font-medium text-slate-500">Menampilkan 8 feedback</span>
+            <span id="resultCount" class="text-sm font-medium text-slate-500">Menampilkan {{ $total }} feedback</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full min-w-[850px] text-left text-sm">
@@ -116,7 +116,7 @@
             <p class="mt-1 text-sm text-slate-500">Coba ubah kata kunci atau filter pencarian.</p>
         </div>
         <div class="flex flex-col justify-between gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center">
-            <p class="text-xs text-slate-500">Data ditampilkan berdasarkan contoh feedback.</p>
+            <p class="text-xs text-slate-500">Data ditampilkan berdasarkan feedback pengguna.</p>
             <div class="flex items-center gap-2">
                 <button disabled class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-300">Sebelumnya</button>
                 <span class="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white">1</span>
@@ -154,7 +154,7 @@
             </div>
             <div>
                 <p class="mb-2 text-sm font-semibold text-slate-700">Saran atau Masukan</p>
-                <div id="detailSuggestion" class="min-h-28 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-600">-</div>
+                <div id="detailSuggestion" class="min-h-28 whitespace-pre-line rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-600">-</div>
             </div>
         </div>
         <div class="flex justify-end border-t border-slate-200 px-6 py-5">
@@ -167,29 +167,40 @@
 
 @push('scripts')
 <script>
-    // (SALIN SELURUH ISI SCRIPT JAVASCRIPT ANDA DARI FILE SEBELUMNYA KE SINI)
-    const feedbackData = [
-        { id: 1, date: '2026-11-24', user: 'Andi Pratama', email: 'andi@example.com', rating: 'yes', suggestion: 'Hasil rekomendasi cukup membantu dan pilihan smartphone sesuai dengan kebutuhan gaming saya. Akan lebih baik jika informasi harga dapat diperbarui secara berkala.' },
-        { id: 2, date: '2026-11-23', user: 'Siti Rahma', email: 'siti@example.com', rating: 'yes', suggestion: 'Rekomendasi untuk fotografi sudah cukup sesuai. Saya terbantu membandingkan beberapa pilihan smartphone sebelum membeli.' },
-        { id: 3, date: '2026-11-22', user: 'Budi Santoso', email: 'budi@example.com', rating: 'no', suggestion: 'Beberapa smartphone yang muncul kurang sesuai dengan preferensi saya. Mohon pertimbangkan informasi ketersediaan produk dan harga terbaru.' },
-        { id: 4, date: '2026-11-21', user: 'Dewi Lestari', email: 'dewi@example.com', rating: 'yes', suggestion: 'Tampilan hasil rekomendasi mudah dipahami. Urutan rekomendasi juga membantu saya menentukan pilihan.' },
-        { id: 5, date: '2026-11-20', user: 'Andi Pratama', email: 'andi@example.com', rating: 'yes', suggestion: 'Proses rekomendasi cepat dan hasilnya relevan. Semoga ke depannya pilihan merek smartphone bisa semakin banyak.' },
-        { id: 6, date: '2026-11-18', user: 'Rizky Maulana', email: 'rizky@example.com', rating: 'no', suggestion: 'Saya berharap kriteria kamera dapat dijelaskan lebih rinci agar pengguna memahami dasar penilaian kamera.' },
-        { id: 7, date: '2026-11-16', user: 'Siti Rahma', email: 'siti@example.com', rating: 'yes', suggestion: 'Sistem ini memudahkan saya menemukan alternatif smartphone sesuai anggaran.' },
-        { id: 8, date: '2026-11-14', user: 'Fajar Nugraha', email: 'fajar@example.com', rating: 'yes', suggestion: 'Hasilnya informatif. Akan lebih menarik jika tersedia penjelasan singkat mengenai kelebihan setiap rekomendasi.' }
-    ];
+    // Data dari database (dikirim oleh AdminFeedbackController)
+    const feedbackData = @json($feedbackData);
 
-    function formatDate(value) { return new Date(value + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }); }
-    function ratingLabel(rating) { return rating === 'yes' ? 'Membantu' : 'Tidak Membantu'; }
-    
+    function formatDate(value) {
+        return new Date(value + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+    }
+
+    function ratingLabel(rating) {
+        return rating === 'yes' ? 'Membantu' : 'Tidak Membantu';
+    }
+
+    // Amankan teks dari pengguna sebelum dimasukkan lewat innerHTML
+    function esc(text) {
+        const div = document.createElement('div');
+        div.textContent = text ?? '';
+        return div.innerHTML;
+    }
+
     function renderFeedback() {
         const keyword = document.getElementById('searchFeedback').value.trim().toLowerCase();
         const rating = document.getElementById('ratingFilter').value;
         const date = document.getElementById('dateFilter').value;
-        const filtered = feedbackData.filter(item => { const matchesName = item.user.toLowerCase().includes(keyword); const matchesRating = !rating || item.rating === rating; const matchesDate = !date || item.date === date; return matchesName && matchesRating && matchesDate; });
+
+        const filtered = feedbackData.filter(item => {
+            const matchesName = item.user.toLowerCase().includes(keyword);
+            const matchesRating = !rating || item.rating === rating;
+            const matchesDate = !date || item.date === date;
+            return matchesName && matchesRating && matchesDate;
+        });
+
         const tbody = document.getElementById('feedbackTableBody');
         document.getElementById('resultCount').textContent = `Menampilkan ${filtered.length} dari ${feedbackData.length} feedback`;
         document.getElementById('emptyState').classList.toggle('hidden', filtered.length !== 0);
+
         tbody.innerHTML = filtered.map((item, index) => {
             const badgeClass = item.rating === 'yes' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700';
             const suggestionPreview = item.suggestion.length > 58 ? item.suggestion.slice(0, 58) + '...' : item.suggestion;
@@ -197,9 +208,9 @@
                 <tr class="transition hover:bg-slate-50">
                     <td class="px-6 py-4 text-slate-500">${index + 1}</td>
                     <td class="whitespace-nowrap px-6 py-4 text-slate-600">${formatDate(item.date)}</td>
-                    <td class="px-6 py-4"><p class="font-semibold text-slate-800">${item.user}</p><p class="mt-0.5 text-xs text-slate-400">${item.email}</p></td>
+                    <td class="px-6 py-4"><p class="font-semibold text-slate-800">${esc(item.user)}</p><p class="mt-0.5 text-xs text-slate-400">${esc(item.email)}</p></td>
                     <td class="px-6 py-4"><span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold ${badgeClass}">${ratingLabel(item.rating)}</span></td>
-                    <td class="max-w-xs px-6 py-4 text-slate-600">${suggestionPreview}</td>
+                    <td class="max-w-xs px-6 py-4 text-slate-600">${esc(suggestionPreview)}</td>
                     <td class="px-6 py-4 text-center">
                         <button onclick="showDetail(${item.id})" class="inline-flex items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z" /><circle cx="12" cy="12" r="2.5" /></svg>
@@ -214,12 +225,18 @@
     function showDetail(id) {
         const item = feedbackData.find(feedback => feedback.id === id);
         if (!item) return;
+
         document.getElementById('detailUser').textContent = item.user;
         document.getElementById('detailDate').textContent = formatDate(item.date);
+
         const ratingElement = document.getElementById('detailRating');
         ratingElement.textContent = ratingLabel(item.rating);
-        ratingElement.className = item.rating === 'yes' ? 'inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700' : 'inline-flex rounded-full bg-rose-50 px-3 py-1.5 text-sm font-semibold text-rose-700';
+        ratingElement.className = item.rating === 'yes'
+            ? 'inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700'
+            : 'inline-flex rounded-full bg-rose-50 px-3 py-1.5 text-sm font-semibold text-rose-700';
+
         document.getElementById('detailSuggestion').textContent = item.suggestion;
+
         const modal = document.getElementById('detailModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');

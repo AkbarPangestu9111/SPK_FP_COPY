@@ -20,6 +20,10 @@
 
     $hasilPerId = $hasil->sortBy('id_hp');
     $jumlahKriteria = count($ids);
+
+    $feedback = \App\Models\Feedback::where('id_proses', $proses->id_proses)
+    ->where('id_pengguna', auth()->id())
+    ->first();
 @endphp
 
 <section class="mx-auto max-w-7xl px-6 py-16">
@@ -391,6 +395,72 @@
             </div>
         </details>
     </div>
+
+{{-- ===================== RATING ===================== --}}
+<div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-bold text-slate-900">Apakah hasil rekomendasi ini membantu?</h2>
+    <p class="mt-1 text-sm text-slate-500">Penilaianmu membantu kami meningkatkan kualitas sistem.</p>
+
+    @if (session('feedback_sukses'))
+        <div class="mt-4 rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+            {{ session('feedback_sukses') }}
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('feedback.store', $proses->id_proses) }}" class="mt-5">
+        @csrf
+
+        <div class="flex flex-wrap gap-3">
+            {{-- Like --}}
+            <label class="cursor-pointer">
+                <input type="radio" name="rating" value="like" class="peer sr-only"
+                       {{ old('rating', $feedback?->rating) === 'like' ? 'checked' : '' }}>
+                <span class="flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition
+                             hover:bg-slate-50 peer-checked:border-green-500 peer-checked:bg-green-50 peer-checked:text-green-700">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+                    </svg>
+                    Membantu
+                </span>
+            </label>
+
+            {{-- Dislike --}}
+            <label class="cursor-pointer">
+                <input type="radio" name="rating" value="dislike" class="peer sr-only"
+                       {{ old('rating', $feedback?->rating) === 'dislike' ? 'checked' : '' }}>
+                <span class="flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition
+                             hover:bg-slate-50 peer-checked:border-red-500 peer-checked:bg-red-50 peer-checked:text-red-700">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3H10zM17 2h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+                    </svg>
+                    Tidak Membantu
+                </span>
+            </label>
+        </div>
+
+        @error('rating')
+            <p class="mt-2 text-xs text-red-600">{{ $message }}</p>
+        @enderror
+
+        <div class="mt-5">
+            <label for="saran" class="text-sm font-medium text-slate-700">Saran (opsional)</label>
+            <textarea id="saran" name="saran" rows="3" maxlength="1000"
+                      placeholder="Tulis masukan atau saran untuk sistem ini..."
+                      class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-700
+                             focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">{{ old('saran', $feedback?->saran) }}</textarea>
+            @error('saran')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <button type="submit"
+                class="mt-5 rounded-xl bg-blue-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+            {{ $feedback ? 'Perbarui Penilaian' : 'Kirim Penilaian' }}
+        </button>
+    </form>
+</div>
 
     {{-- Tombol --}}
     <div class="mt-10 flex flex-wrap gap-4">
