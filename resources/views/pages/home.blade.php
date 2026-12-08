@@ -158,7 +158,7 @@
 @auth
     @if(auth()->user()->role !== 'admin')
 
-        <section class="bg-slate-50 py-16">
+        <section id="riwayat" class="bg-slate-50 py-16">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
 
                 {{-- Header --}}
@@ -184,158 +184,35 @@
                     </a>
                 </div>
 
-                {{-- Daftar Riwayat --}}
-                <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {{-- Pesan sukses (mis. setelah menghapus riwayat) --}}
+                @if (session('success'))
+                    <div class="mb-6 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+                        {{ session('success') }}
+                    </div>
+                @endif
 
-                    {{-- Riwayat 1 --}}
-                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <div class="flex items-start justify-between">
-                            <div class="rounded-xl bg-blue-50 p-3 text-blue-600">
-                                <svg class="h-6 w-6" fill="none"
-                                     stroke="currentColor" stroke-width="1.8"
-                                     viewBox="0 0 24 24">
-                                    <rect x="6" y="2" width="12" height="20" rx="2"/>
-                                    <path d="M11 18h2"/>
-                                </svg>
-                            </div>
-
-                            <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
-                                Selesai
-                            </span>
-                        </div>
-
-                        <h3 class="mt-5 text-lg font-bold text-slate-900">
-                            Rekomendasi Smartphone
+                {{-- Daftar Riwayat (dari database) --}}
+                <div class="grid gap-8 lg:grid-cols-2">
+                    <div>
+                        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+                            Berdasarkan Jenis HP
                         </h3>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            5 Desember 2026
-                        </p>
-
-                        <div class="mt-5 space-y-3 border-t border-slate-100 pt-4">
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Profil Kebutuhan</span>
-                                <span class="font-medium text-slate-800">Gaming</span>
-                            </div>
-
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Budget Maksimal</span>
-                                <span class="font-semibold text-slate-800">Rp5.000.000</span>
-                            </div>
-
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Jumlah Rekomendasi</span>
-                                <span class="font-medium text-slate-800">5 Smartphone</span>
-                            </div>
-                        </div>
-
-                        <button type="button" disabled
-                                class="mt-6 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-400">
-                            Lihat Hasil
-                        </button>
+                        @include('rekomendasi.riwayat-daftar', [
+                            'items'  => $riwayatJenis,
+                            'kosong' => 'Belum ada rekomendasi berdasarkan jenis HP.',
+                        ])
                     </div>
 
-                    {{-- Riwayat 2 --}}
-                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <div class="flex items-start justify-between">
-                            <div class="rounded-xl bg-purple-50 p-3 text-purple-600">
-                                <svg class="h-6 w-6" fill="none"
-                                     stroke="currentColor" stroke-width="1.8"
-                                     viewBox="0 0 24 24">
-                                    <rect x="6" y="2" width="12" height="20" rx="2"/>
-                                    <path d="M11 18h2"/>
-                                </svg>
-                            </div>
-
-                            <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
-                                Selesai
-                            </span>
-                        </div>
-
-                        <h3 class="mt-5 text-lg font-bold text-slate-900">
-                            Rekomendasi Smartphone
+                    <div>
+                        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+                            Kustom Kriteria
                         </h3>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            2 Desember 2026
-                        </p>
-
-                        <div class="mt-5 space-y-3 border-t border-slate-100 pt-4">
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Profil Kebutuhan</span>
-                                <span class="font-medium text-slate-800">Fotografi</span>
-                            </div>
-
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Budget Maksimal</span>
-                                <span class="font-semibold text-slate-800">Rp7.000.000</span>
-                            </div>
-
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Jumlah Rekomendasi</span>
-                                <span class="font-medium text-slate-800">5 Smartphone</span>
-                            </div>
-                        </div>
-
-                        <button type="button" disabled
-                                class="mt-6 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-400">
-                            Lihat Hasil
-                        </button>
+                        @include('rekomendasi.riwayat-daftar', [
+                            'items'  => $riwayatKustom,
+                            'kosong' => 'Belum ada rekomendasi kustom.',
+                        ])
                     </div>
-
-                    {{-- Riwayat 3 --}}
-                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                        <div class="flex items-start justify-between">
-                            <div class="rounded-xl bg-orange-50 p-3 text-orange-600">
-                                <svg class="h-6 w-6" fill="none"
-                                     stroke="currentColor" stroke-width="1.8"
-                                     viewBox="0 0 24 24">
-                                    <rect x="6" y="2" width="12" height="20" rx="2"/>
-                                    <path d="M11 18h2"/>
-                                </svg>
-                            </div>
-
-                            <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
-                                Selesai
-                            </span>
-                        </div>
-
-                        <h3 class="mt-5 text-lg font-bold text-slate-900">
-                            Rekomendasi Smartphone
-                        </h3>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            28 November 2026
-                        </p>
-
-                        <div class="mt-5 space-y-3 border-t border-slate-100 pt-4">
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Profil Kebutuhan</span>
-                                <span class="font-medium text-slate-800">Produktivitas</span>
-                            </div>
-
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Budget Maksimal</span>
-                                <span class="font-semibold text-slate-800">Rp6.000.000</span>
-                            </div>
-
-                            <div class="flex justify-between text-sm">
-                                <span class="text-slate-500">Jumlah Rekomendasi</span>
-                                <span class="font-medium text-slate-800">5 Smartphone</span>
-                            </div>
-                        </div>
-
-                        <button type="button" disabled
-                                class="mt-6 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-400">
-                            Lihat Hasil
-                        </button>
-                    </div>
-
                 </div>
-
-                <p class="mt-4 text-xs text-slate-400">
-                    Data di atas merupakan contoh tampilan dan belum terhubung dengan database.
-                </p>
 
             </div>
         </section>

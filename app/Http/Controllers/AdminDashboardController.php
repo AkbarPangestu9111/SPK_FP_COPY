@@ -17,11 +17,11 @@ class AdminDashboardController extends Controller
         $totalKriteria   = Kriteria::count();
         $totalRekomendasi = ProsesRekomendasi::count();
 
-        // 2. Ambil 5 riwayat rekomendasi terbaru
+        // 2. Ambil 3 riwayat rekomendasi terbaru
         // Kita gunakan relasi 'pengguna' dan 'jenisHp' agar bisa menampilkan nama user & jenis
         $latestRekomendasi = ProsesRekomendasi::with(['pengguna', 'jenisHp'])
             ->orderBy('tanggal', 'desc')
-            ->take(5)
+            ->take(3)
             ->get();
 
         // 3. Data Feedback (Sementara pakai dummy karena tabel feedback belum ada di database)

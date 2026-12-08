@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RekomendasiController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminRiwayatController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminSmartphoneController;
 use App\Http\Controllers\FeedbackController; 
@@ -68,11 +69,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         return view('admin.profil-ahp');
     })->name('profil-ahp');
 
-    // Riwayat Rekomendasi (Diperbaiki sesuai nama file Anda)
-    Route::get('/riwayat', function () {
-        if (auth()->user()->role !== 'admin') { abort(403, 'Akses Ditolak'); }
-        return view('admin.riwayat-rekomendasi'); 
-    })->name('riwayat');
+    // Riwayat Rekomendasi (semua pengguna, dari database)
+    Route::get('/riwayat',      [AdminRiwayatController::class, 'index'])->middleware('admin')->name('riwayat');
+    Route::get('/riwayat/{id}', [AdminRiwayatController::class, 'show'])->whereNumber('id')->middleware('admin')->name('riwayat.detail');
 
     // Feedback Pengguna
 Route::get('/feedback', function () {

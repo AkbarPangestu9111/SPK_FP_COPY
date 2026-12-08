@@ -33,6 +33,14 @@ class ProsesRekomendasi extends Model
         'status_konsisten' => 'boolean',
     ];
 
+    /** Label profil kebutuhan: nama jenis HP (tipe jenis) atau "Kustom". */
+    public function getProfilLabelAttribute(): string
+    {
+        return $this->tipe_rekomendasi === 'jenis'
+            ? ($this->jenis?->nama_jenis ?? 'Jenis HP')
+            : 'Kustom';
+    }
+
     public function jenis(): BelongsTo
     {
         return $this->belongsTo(JenisHp::class, 'id_jenis_filter', 'id_jenis');
